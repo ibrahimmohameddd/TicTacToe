@@ -2,10 +2,11 @@
 #include "XO_Game.h"
 #include "memory.h"
 #include "5x5.h"
+#include "Obstacles_Game.h"
 #include <iostream>
 
 //Use to update main.exe:
-//g++ -std=c++17 -I. main.cpp XO_Game.cpp memory.cpp 5x5.cpp urGame.cpp -o main.exe ; if ($?) { .\main.exe }
+//g++ -std=c++17 -I. main.cpp XO_Game.cpp memory.cpp 5x5.cpp Obstacles.cpp urGame.cpp -o main.exe ; if ($?) { .\main.exe }
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -34,6 +35,15 @@ void play_5x5() {
     game.run();
 }
 
+void play_obstacles() {
+    auto ui = std::make_shared<ObstaclesBoard>();
+    auto board = std::make_shared<ObstaclesConsoleUI>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -42,6 +52,7 @@ int main() {
             << "1. Classic X-O (3x3)\n"
             << "2. Memory X-O (3x3)\n"
             << "3. Most wins X-O (5x5)\n"
+            << "4. Obstacles X-O (6x6)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
