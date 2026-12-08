@@ -4,7 +4,7 @@
 #include <iostream>
 
 //Use to update main.exe:
-//g++ -std=c++17 -I. main.cpp XO_Game.cpp memory.cpp 5x5.cpp Obstacles_Game.cpp -o main.exe ; if ($?) { .\main.exe }
+//g++ -std=c++17 -IGames main.cpp Games/memory.cpp Games/Obstacles_Game.cpp -o main.exe ; if ($?) { .\main.exe }
 
 void play_memory() {
     auto ui = std::make_shared<MemoryUI>();
