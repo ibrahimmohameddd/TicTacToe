@@ -6,7 +6,7 @@
 #include <iostream>
 
 //Use to update main.exe:
-//g++ -std=c++17 -I. main.cpp XO_Game.cpp memory.cpp 5x5.cpp Obstacles.cpp urGame.cpp -o main.exe ; if ($?) { .\main.exe }
+//g++ -std=c++17 -I. main.cpp XO_Game.cpp memory.cpp 5x5.cpp Obstacles_Game.cpp -o main.exe ; if ($?) { .\main.exe }
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -36,8 +36,8 @@ void play_5x5() {
 }
 
 void play_obstacles() {
-    auto ui = std::make_shared<ObstaclesBoard>();
-    auto board = std::make_shared<ObstaclesConsoleUI>();
+    auto ui = std::make_shared<ObstaclesConsoleUI>();
+    auto board = std::make_shared<ObstaclesBoard>();
     auto players = ui->setup_players();
 
     bgf::GameEngine<char> game(board, players, ui);
@@ -74,6 +74,9 @@ int main() {
             break;
         case 3:
             play_5x5();
+            break;
+        case 4:
+            play_obstacles();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";

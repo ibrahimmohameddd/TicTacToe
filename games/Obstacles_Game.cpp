@@ -165,17 +165,48 @@ optional<bgf::Move<char>> ObstaclesAIPlayer::choose_move() {
 
 ObstaclesConsoleUI::ObstaclesConsoleUI() : bgf::ConsoleUI<char>(3) {}
 
+void ObstaclesConsoleUI::display_board_matrix(const vector<vector<char>>& matrix) const {
+    int moves_count = 0;
+    for (const auto& row : matrix) {
+        for (char cell : row) {
+            if (cell == 'X' || cell == 'O') {
+                ++moves_count;
+            }
+        }
+    }
+
+    if (moves_count == 0) {
+        cout << "\n=== Obstacles X-O (6x6) - Start ===";
+    } else {
+        char last_sym = (moves_count % 2 == 1) ? 'X' : 'O';
+        cout << "\n--- Move #" << moves_count << " (Player " << last_sym << ") ---";
+    }
+
+    bgf::ConsoleUI<char>::display_board_matrix(matrix);
+}
+
 array<shared_ptr<bgf::Player<char>>, 2> ObstaclesConsoleUI::setup_players() {
-    auto make = [this](const string& label, char sym) -> shared_ptr<bgf::Player<char>> {
+    auto prompt_type = [](const string& label) -> bgf::PlayerType {
+        cout << "Choose " << label << " type:\n"
+             << "1. Human\n"
+             << "2. Smart AI\n> ";
+        int choice = 1;
+        while (!(cin >> choice) || (choice != 1 && choice != 2)) {
+            if (cin.eof()) return bgf::PlayerType::HUMAN;
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid choice. Enter 1 or 2: ";
+        }
+        return (choice == 2) ? bgf::PlayerType::AI : bgf::PlayerType::HUMAN;
+    };
+
+    auto make = [this, &prompt_type](const string& label, char sym) -> shared_ptr<bgf::Player<char>> {
+        bgf::PlayerType type = prompt_type(label);
+        if (type == bgf::PlayerType::AI) {
+            return make_shared<ObstaclesAIPlayer>(string("Smart AI (") + sym + ")", sym);
+        }
         string name = prompt_player_name(label);
-
-        bgf::PlayerType type = prompt_player_type(label);
-
-             if (type == bgf::PlayerType::RANDOM)
-                   return make_shared<bgf::RandomPlayer<char>>(name, sym);
-             if (type == bgf::PlayerType::AI)
-                 return make_shared<ObstaclesAIPlayer>(name, sym);
-            return make_shared<bgf::Player<char>>(name, sym, bgf::PlayerType::HUMAN);
+        return make_shared<bgf::Player<char>>(name, sym, bgf::PlayerType::HUMAN);
     };
     return { make("Player X", 'X'), make("Player O", 'O') };
 }
