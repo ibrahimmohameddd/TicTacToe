@@ -7,6 +7,8 @@
 #include "Obstacles_Game.h"
 #include "XO_Game.h"
 #include "memory.h"
+#include "SUS_Game.h"
+#include "FourInRow_Game.h"
 
 // Use to update main.exe:
 // g++ -std=c++17 -I. main.cpp XO_Game.cpp memory.cpp 5x5.cpp Obstacles_Game.cpp -o main.exe ; if
