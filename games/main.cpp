@@ -64,6 +64,23 @@ void play_Diamond() {
     bgf::GameEngine<char> game(board, players, ui);
     game.run();
 }
+void play_SUS() {
+    auto ui = std::make_shared<SUSUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+void play_FourInRow() {
+    auto ui = std::make_shared<FourInRowUI>();
+    auto board = std::make_shared<FourInRowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -75,6 +92,8 @@ int main() {
                   << "4. Obstacles X-O (6x6)\n"
                   << "5. Misere X-O (3x3)\n"
                   << "6. Diamond X-O (7x7)\n"
+                  << "7. SUS (3x3)\n"
+                  << "8. Four-in-a-row (6x7)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -105,6 +124,12 @@ int main() {
                 break;
             case 6:
                 play_Diamond();
+                break;
+            case 7:
+                play_SUS();
+                break;
+            case 8:
+                play_FourInRow();
                 break;
             default:
                 std::cout << "Invalid choice. Try again.\n";
