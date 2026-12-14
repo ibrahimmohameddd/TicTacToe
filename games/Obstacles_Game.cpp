@@ -186,27 +186,17 @@ void ObstaclesConsoleUI::display_board_matrix(const vector<vector<char>>& matrix
 }
 
 array<shared_ptr<bgf::Player<char>>, 2> ObstaclesConsoleUI::setup_players() {
-    auto prompt_type = [](const string& label) -> bgf::PlayerType {
-        cout << "Choose " << label << " type:\n"
-             << "1. Human\n"
-             << "2. Smart AI\n> ";
-        int choice = 1;
-        while (!(cin >> choice) || (choice != 1 && choice != 2)) {
-            if (cin.eof()) return bgf::PlayerType::HUMAN;
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Invalid choice. Enter 1 or 2: ";
-        }
-        return (choice == 2) ? bgf::PlayerType::AI : bgf::PlayerType::HUMAN;
-    };
-
-    auto make = [this, &prompt_type](const string& label, char sym) -> shared_ptr<bgf::Player<char>> {
-        bgf::PlayerType type = prompt_type(label);
-        if (type == bgf::PlayerType::AI) {
-            return make_shared<ObstaclesAIPlayer>(string("Smart AI (") + sym + ")", sym);
-        }
+    auto make = [this](const string& label, char sym) -> shared_ptr<bgf::Player<char>> {
         string name = prompt_player_name(label);
-        return make_shared<bgf::Player<char>>(name, sym, bgf::PlayerType::HUMAN);
+        switch (prompt_player_type(label)) {
+        case bgf::PlayerType::RANDOM:
+            return make_shared<bgf::RandomPlayer<char>>(name, sym);
+        case bgf::PlayerType::AI:
+            return make_shared<ObstaclesAIPlayer>(name, sym);
+        case bgf::PlayerType::HUMAN:
+        default:
+            return make_shared<bgf::Player<char>>(name, sym, bgf::PlayerType::HUMAN);
+        }
     };
     return { make("Player X", 'X'), make("Player O", 'O') };
 }
