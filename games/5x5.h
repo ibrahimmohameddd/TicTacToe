@@ -1,7 +1,7 @@
 #pragma once
 #include "BoardGame_Framework.h"
 
-// Rename GameBoard and GameConsoleUI to unique names per game (e.g., MemoryBoard, MemoryUI)
+// Rename GameBoard and GameConsoleUI to unique names per game (e.g.: MemoryBoard, MemoryUI)
 class Board5x5 : public bgf::Board<char> {
     private:
         static constexpr char BLANK = ' ';

@@ -1,0 +1,122 @@
+#include <fstream>
+#include <cctype>
+#include <cstdlib>
+#include "word.h"
+using namespace std;
+
+// ==================== GameBoard ====================
+
+WordBoard::WordBoard(): bgf::Board<char>(3, 3, BLANK) {
+    ifstream fin("words.txt");
+    string word;
+
+    while(fin >> word) {
+        dict.insert(word);
+    }
+}
+
+bool WordBoard::update_board(const bgf::Move<char>& move) {
+    int x = move.get_x();
+    int y = move.get_y();
+    char sym = move.get_symbol();
+
+    if(!in_bounds(x, y) || board[x][y] != BLANK) {
+        return false;
+    }
+
+    sym = static_cast<char>(toupper(static_cast<unsigned char>(sym)));
+    if(sym < 'A' || sym > 'Z') return false;
+    board[x][y] = sym;
+    ++n_moves;
+    return true;
+}
+
+bool WordBoard::check_line(char a, char b, char c) const {
+    if(a == BLANK || b == BLANK || c == BLANK) return false;
+    string s = {a, b, c};
+    return dict.count(s) > 0;
+}
+
+bool WordBoard::is_win(const bgf::Player<char>&) const {
+    for (int i = 0; i < 3; i++) {
+        if (check_line(board[i][0], board[i][1], board[i][2]) ||
+            check_line(board[0][i], board[1][i], board[2][i])) {
+            return true;
+        }
+    }
+    return check_line(board[0][0], board[1][1], board[2][2]) ||
+           check_line(board[2][0], board[1][1], board[0][2]);
+}
+
+bool WordBoard::is_draw(const bgf::Player<char>& player) const {
+    return n_moves == rows * columns && !is_win(player);
+}
+
+unique_ptr<bgf::Board<char>> WordBoard::clone() const {
+    return make_unique<WordBoard>(*this);
+}
+
+
+vector<bgf::Move<char>> WordBoard::get_valid_moves(char symbol) const {
+    vector<bgf::Move<char>> moves;
+    moves.reserve(rows * columns - n_moves);
+    
+    for(int i = 0; i < rows; ++i) {
+        for(int j = 0; j < columns; ++j) {
+            if(board[i][j] == BLANK) {
+                char random_letter = 'A' + (rand()%26);
+                moves.emplace_back(i, j, random_letter);
+            }
+        }
+    }
+    return moves;
+}
+
+// ==================== GameConsoleUI ====================
+WordUI::WordUI() : bgf::ConsoleUI<char>(3) {}
+
+array<shared_ptr<bgf::Player<char>>, 2> WordUI::setup_players() {
+    auto create_player = [this](const string& label, char symbol) -> shared_ptr<bgf::Player<char>> {
+        string name = prompt_player_name(label);
+        bgf::PlayerType type = prompt_player_type(label);
+
+        switch(type) {
+            case bgf::PlayerType::RANDOM:
+                return make_shared<bgf::RandomPlayer<char>>(name, symbol);
+            // case bgf::PlayerType::AI:
+            //     return make_shared<YourSmartAI>(name, symbol); // Uncomment for Task 6 Smart AI
+            case bgf::PlayerType::HUMAN:
+            default:
+                return make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
+        }
+    };
+
+    // Change symbols if your game doesn't use 'X' and 'O'
+    return {
+        create_player("Player 1", '1'),
+        create_player("Player 2", '2')
+    };
+}
+
+optional<bgf::Move<char>> WordUI::get_human_move(const bgf::Player<char>& player) {
+    const auto* b = player.get_board_ptr();
+    int max_r = b ? b->get_rows() : 3;
+    int max_c = b ? b->get_columns() : 3;
+
+    int x, y;
+    char letter;
+   
+    cout << "\n" << player.get_name() << " (" << player.get_symbol() 
+         << "), enter x (0-" << max_r - 1 << ") and y (0-" << max_c - 1 << ") " 
+         << ", enter letter (a - z): ";
+
+    while(!(cin >> x >> y >> letter) || x < 0 || y < 0 || x >= max_r || y >= max_c 
+          || !isalpha(static_cast<unsigned char>(letter))) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Please enter valid x and y: ";
+    }
+
+    letter = toupper(static_cast<unsigned char>(letter));
+    return bgf::Move<char>(x, y, letter);
+}

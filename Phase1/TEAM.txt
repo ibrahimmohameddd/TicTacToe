@@ -1,0 +1,21 @@
+SECTION:       S20
+
+ZIP_FILE:      A3_S20_Part1_Mahetab_20242428_20250006_20251205_20251496.zip
+
+ID1:           20242428
+NAME1:         Youssef Ehab Ahmed
+FILES1:        Obstacles_Game.h, Obstacles_Game.cpp
+
+ID2:           20250006
+NAME2:         Ibrahim Mohamed Hosny
+FILES2:        Memory.h, Memory.cpp
+
+ID3:           20251205
+NAME3:         Seif Khaled Ragab
+FILES3:        Memory.h, Memory.cpp
+
+ID4:           20251496
+NAME4:         Youssef Sayed Helmy
+FILES4:        Obstacles_Game.h, Obtacles_Game.cpp
+
+GITHUB:        https://github.com/ibrahimmohameddd/TicTacToe

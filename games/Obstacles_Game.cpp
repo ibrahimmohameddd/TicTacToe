@@ -3,6 +3,8 @@
 using namespace std;
 
 //Board 
+//12345
+//12345
 
 ObstaclesBoard::ObstaclesBoard() : bgf::Board<char>(6, 6, BLANK) {}
 
