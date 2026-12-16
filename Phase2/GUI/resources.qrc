@@ -1,0 +1,86 @@
+<RCC>
+    <qresource prefix="/">
+        <!-- Background -->
+        <file alias="assets/images/background.jpeg">../assets/images/background.jpeg</file>
+        <file alias="assets/images/cover-background.webp">../assets/images/cover-background.webp</file>
+
+        <!-- Empty Game Boards -->
+        <file alias="assets/images/Boards/4x4.webp">../assets/images/Boards/4x4.webp</file>
+        <file alias="assets/images/Boards/5x5.webp">../assets/images/Boards/5x5.webp</file>
+        <file alias="assets/images/Boards/6x6.webp">../assets/images/Boards/6x6.webp</file>
+        <file alias="assets/images/Boards/classic.webp">../assets/images/Boards/classic.webp</file>
+        <file alias="assets/images/Boards/connect4.webp">../assets/images/Boards/connect4.webp</file>
+        <file alias="assets/images/Boards/diamond.webp">../assets/images/Boards/diamond.webp</file>
+        <file alias="assets/images/Boards/pyramid.webp">../assets/images/Boards/pyramid.webp</file>
+
+        <!-- Game Preview Photos -->
+        <file alias="assets/images/Games-photos/4x4.webp">../assets/images/Games-photos/4x4.webp</file>
+        <file alias="assets/images/Games-photos/5x5.webp">../assets/images/Games-photos/5x5.webp</file>
+        <file alias="assets/images/Games-photos/SUS.webp">../assets/images/Games-photos/SUS.webp</file>
+        <file alias="assets/images/Games-photos/classic.webp">../assets/images/Games-photos/classic.webp</file>
+        <file alias="assets/images/Games-photos/connect4.webp">../assets/images/Games-photos/connect4.webp</file>
+        <file alias="assets/images/Games-photos/diamond.webp">../assets/images/Games-photos/diamond.webp</file>
+        <file alias="assets/images/Games-photos/memory.webp">../assets/images/Games-photos/memory.webp</file>
+        <file alias="assets/images/Games-photos/misere.webp">../assets/images/Games-photos/misere.webp</file>
+        <file alias="assets/images/Games-photos/numerical.webp">../assets/images/Games-photos/numerical.webp</file>
+        <file alias="assets/images/Games-photos/obstacles.webp">../assets/images/Games-photos/obstacles.webp</file>
+        <file alias="assets/images/Games-photos/pyramid.webp">../assets/images/Games-photos/pyramid.webp</file>
+        <file alias="assets/images/Games-photos/word.webp">../assets/images/Games-photos/word.webp</file>
+
+        <!-- Wooden UI Icons & Elements -->
+        <file alias="assets/images/Icons/O-piece.webp">../assets/images/Icons/O-piece.webp</file>
+        <file alias="assets/images/Icons/X-piece.webp">../assets/images/Icons/X-piece.webp</file>
+        <file alias="assets/images/Icons/back.webp">../assets/images/Icons/back.webp</file>
+        <file alias="assets/images/Icons/board.webp">../assets/images/Icons/board.webp</file>
+        <file alias="assets/images/Icons/brown-tile.webp">../assets/images/Icons/brown-tile.webp</file>
+        <file alias="assets/images/Icons/button.webp">../assets/images/Icons/button.webp</file>
+        <file alias="assets/images/Icons/card_frame_empty.webp">../assets/images/Icons/card_frame_empty.webp</file>
+        <file alias="assets/images/Icons/close.webp">../assets/images/Icons/close.webp</file>
+        <file alias="assets/images/Icons/cover-button.webp">../assets/images/Icons/cover-button.webp</file>
+        <file alias="assets/images/Icons/cover-title.webp">../assets/images/Icons/cover-title.webp</file>
+        <file alias="assets/images/Icons/empty-button.webp">../assets/images/Icons/empty-button.webp</file>
+        <file alias="assets/images/Icons/flare.webp">../assets/images/Icons/flare.webp</file>
+        <file alias="assets/images/Icons/footer-banner.webp">../assets/images/Icons/footer-banner.webp</file>
+        <file alias="assets/images/Icons/game-banner.webp">../assets/images/Icons/game-banner.webp</file>
+        <file alias="assets/images/Icons/game-title-banner.webp">../assets/images/Icons/game-title-banner.webp</file>
+        <file alias="assets/images/Icons/glowing-tile.webp">../assets/images/Icons/glowing-tile.webp</file>
+        <file alias="assets/images/Icons/left-decorativeXO.webp">../assets/images/Icons/left-decorativeXO.webp</file>
+        <file alias="assets/images/Icons/logos.png">../assets/images/Icons/logos.png</file>
+        <file alias="assets/images/Icons/main-title-banner.webp">../assets/images/Icons/main-title-banner.webp</file>
+        <file alias="assets/images/Icons/main-titles.webp">../assets/images/Icons/main-titles.webp</file>
+        <file alias="assets/images/Icons/memory.webp">../assets/images/Icons/memory.webp</file>
+        <file alias="assets/images/Icons/reverse-arrow.webp">../assets/images/Icons/reverse-arrow.webp</file>
+        <file alias="assets/images/Icons/right-decorativeXO.webp">../assets/images/Icons/right-decorativeXO.webp</file>
+        <file alias="assets/images/Icons/rock.webp">../assets/images/Icons/rock.webp</file>
+        <file alias="assets/images/Icons/scores.webp">../assets/images/Icons/scores.webp</file>
+        <file alias="assets/images/Icons/settings.webp">../assets/images/Icons/settings.webp</file>
+        <file alias="assets/images/Icons/slogan-banner.webp">../assets/images/Icons/slogan-banner.webp</file>
+        <file alias="assets/images/Icons/trophy.webp">../assets/images/Icons/trophy.webp</file>
+        <file alias="assets/images/Icons/white-tile.webp">../assets/images/Icons/white-tile.webp</file>
+
+        <!-- Sound Effects -->
+        <file alias="assets/sounds/Enter-game.mp3">../assets/sounds/Enter-game.mp3</file>
+        <file alias="assets/sounds/draw.mp3">../assets/sounds/draw.mp3</file>
+        <file alias="assets/sounds/flip.wav">../assets/sounds/flip.wav</file>
+        <file alias="assets/sounds/invalid.wav">../assets/sounds/invalid.wav</file>
+        <file alias="assets/sounds/lose.wav">../assets/sounds/lose.wav</file>
+        <file alias="assets/sounds/place-wood.mp3">../assets/sounds/place-wood.mp3</file>
+        <file alias="assets/sounds/ui-click.mp3">../assets/sounds/ui-click.mp3</file>
+        <file alias="assets/sounds/victory.mp3">../assets/sounds/victory.mp3</file>
+
+        <!-- Home Screen Background Music -->
+        <file alias="assets/sounds/Home-music/song1.wav">../assets/sounds/Home-music/song1.wav</file>
+        <file alias="assets/sounds/Home-music/song2.wav">../assets/sounds/Home-music/song2.wav</file>
+        <file alias="assets/sounds/Home-music/song3.wav">../assets/sounds/Home-music/song3.wav</file>
+
+        <!-- Bundled Fonts -->
+        <file alias="assets/fonts/Baloo2-ExtraBold.ttf">../assets/fonts/Baloo2-ExtraBold.ttf</file>
+        <file alias="assets/fonts/Fredoka-SemiBold.ttf">../assets/fonts/Fredoka-SemiBold.ttf</file>
+        <file alias="assets/fonts/Fredoka-Bold.ttf">../assets/fonts/Fredoka-Bold.ttf</file>
+        <file alias="assets/fonts/Nunito-Bold.ttf">../assets/fonts/Nunito-Bold.ttf</file>
+        <file alias="assets/fonts/Nunito-ExtraBold.ttf">../assets/fonts/Nunito-ExtraBold.ttf</file>
+
+        <!-- Word Dictionary -->
+        <file alias="assets/words.txt">../games/words.txt</file>
+    </qresource>
+</RCC>

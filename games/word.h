@@ -1,14 +1,15 @@
 #pragma once
 #include "BoardGame_Framework.h"
 #include <unordered_set>
+#include <string>
 
-// Rename GameBoard and GameConsoleUI to unique names per game (e.g., MemoryBoard, MemoryUI)
 class WordBoard : public bgf::Board<char> {
     private:
         static constexpr char BLANK = ' ';
+        std::unordered_set<std::string> dict;
         bool check_line(char a, char b, char c) const;
-        
-    public: 
+
+    public:
         WordBoard();
         bool update_board(const bgf::Move<char>& move) override;
         bool is_win(const bgf::Player<char>& player) const override;
@@ -16,12 +17,15 @@ class WordBoard : public bgf::Board<char> {
 
         std::unique_ptr<bgf::Board<char>> clone() const override;
         std::vector<bgf::Move<char>> get_valid_moves(char symbol) const override;
+};
 
-        std::unordered_set<std::string> dict;
+class WordAIPlayer : public bgf::Player<char> {
+    private:
+        bool can_win_next(bgf::Board<char>& board) const;
 
-        // Optional overrides (uncomment if needed for your game):
-        // std::vector<std::vector<char>> get_display_matrix() const override;     // Memory
-        // bool undo_move(const bgf::Move<char>& move) override;                   // Smart AI
+    public:
+        WordAIPlayer(const std::string& name, char symbol);
+        std::optional<bgf::Move<char>> choose_move() override;
 };
 
 class WordUI : public bgf::ConsoleUI<char> {

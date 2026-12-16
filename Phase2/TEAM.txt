@@ -1,0 +1,21 @@
+SECTION:       S20
+
+ZIP_FILE:      A3_S20_Part2_Mahetab_20242428_20250006_20251205_20251496.zip
+
+ID1:           20242428
+NAME1:         Youssef Ehab Ahmed
+FILES1:        SUS_Game.h, SUS_Game.cpp, FourInRow_Game.h, FourInRow_Game.cpp, memory.h, memory.cpp, Numerical_Game.h, Numerical_Game.cpp
+
+ID2:           20250006
+NAME2:         Ibrahim Mohamed Hosny
+FILES2:        5x5.h, 5x5.cpp, word.h, word.cpp, memory.h, memory.cpp, Numerical_Game.h, Numerical_Game.cpp, main.cpp
+
+ID3:           20251205
+NAME3:         Seif Khaled Ragab
+FILES3:        Misere_TicTacToe.h, Misere_TicTacToe.cpp, Diamond_TicTacToe.h, Diamond_TicTacToe.cpp, Obstacles_Game.h, Obstacles_Game.cpp, Numerical_Game.h, Numerical_Game.cpp
+
+ID4:           20251496
+NAME4:         Youssef Sayed Helmy
+FILES4:        FourByFour_Game.h, FourByFour_Game.cpp, Pyramid_Game.h, Pyramid_Game.cpp, Obstacles_Game.h, Obstacles_Game.cpp, Numerical_Game.h, Numerical_Game.cpp
+
+GITHUB:        https://github.com/ibrahimmohameddd/TicTacToe

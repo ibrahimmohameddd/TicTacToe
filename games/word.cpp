@@ -1,6 +1,6 @@
 #include <fstream>
-#include <cctype>
 #include <cstdlib>
+#include <cctype>
 #include "word.h"
 using namespace std;
 
@@ -8,6 +8,9 @@ using namespace std;
 
 WordBoard::WordBoard(): bgf::Board<char>(3, 3, BLANK) {
     ifstream fin("words.txt");
+    if (!fin.is_open()) fin.open("Games/words.txt");
+    if (!fin.is_open()) fin.open("dic.txt");
+    if (!fin.is_open()) fin.open("Games/dic.txt");
     string word;
 
     while(fin >> word) {
@@ -56,8 +59,8 @@ unique_ptr<bgf::Board<char>> WordBoard::clone() const {
     return make_unique<WordBoard>(*this);
 }
 
-
 vector<bgf::Move<char>> WordBoard::get_valid_moves(char symbol) const {
+    (void)symbol;
     vector<bgf::Move<char>> moves;
     moves.reserve(rows * columns - n_moves);
     
@@ -72,7 +75,59 @@ vector<bgf::Move<char>> WordBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
+// ==================== WordAIPlayer ====================
+
+WordAIPlayer::WordAIPlayer(const string& name, char symbol)
+    : bgf::Player<char>(name, symbol, bgf::PlayerType::AI) {}
+
+bool WordAIPlayer::can_win_next(bgf::Board<char>& board) const {
+    auto empty_cells = board.get_valid_moves(get_symbol());
+    for (const auto& cell : empty_cells) {
+        for (char c = 'A'; c <= 'Z'; ++c) {
+            auto sim = board.clone();
+            bgf::Move<char> test_move(cell.get_x(), cell.get_y(), c);
+            sim->update_board(test_move);
+            if (sim->is_win(*this)) return true;
+        }
+    }
+    return false;
+}
+
+optional<bgf::Move<char>> WordAIPlayer::choose_move() {
+    if (!boardPtr) return nullopt;
+
+    auto empty_cells = boardPtr->get_valid_moves(get_symbol());
+    if (empty_cells.empty()) return nullopt;
+
+    vector<bgf::Move<char>> safe_moves;
+
+    for (const auto& cell : empty_cells) {
+        for (char c = 'A'; c <= 'Z'; ++c) {
+            auto sim = boardPtr->clone();
+            bgf::Move<char> candidate(cell.get_x(), cell.get_y(), c);
+            sim->update_board(candidate);
+
+            // 1. Immediate winning word
+            if (sim->is_win(*this)) {
+                return candidate;
+            }
+
+            // 2. Keep moves that don't give the opponent an immediate win
+            if (!can_win_next(*sim)) {
+                safe_moves.push_back(candidate);
+            }
+        }
+    }
+
+    if (!safe_moves.empty()) {
+        return safe_moves[rand() % safe_moves.size()];
+    }
+
+    return empty_cells[0];
+}
+
 // ==================== GameConsoleUI ====================
+
 WordUI::WordUI() : bgf::ConsoleUI<char>(3) {}
 
 array<shared_ptr<bgf::Player<char>>, 2> WordUI::setup_players() {
@@ -83,18 +138,17 @@ array<shared_ptr<bgf::Player<char>>, 2> WordUI::setup_players() {
         switch(type) {
             case bgf::PlayerType::RANDOM:
                 return make_shared<bgf::RandomPlayer<char>>(name, symbol);
-            // case bgf::PlayerType::AI:
-            //     return make_shared<YourSmartAI>(name, symbol); // Uncomment for Task 6 Smart AI
+            case bgf::PlayerType::AI:
+                return make_shared<WordAIPlayer>(name, symbol);
             case bgf::PlayerType::HUMAN:
             default:
                 return make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
         }
     };
 
-    // Change symbols if your game doesn't use 'X' and 'O'
     return {
-        create_player("Player 1", '1'),
-        create_player("Player 2", '2')
+        create_player("Player X", 'X'),
+        create_player("Player O", 'O')
     };
 }
 
@@ -110,13 +164,12 @@ optional<bgf::Move<char>> WordUI::get_human_move(const bgf::Player<char>& player
          << "), enter x (0-" << max_r - 1 << ") and y (0-" << max_c - 1 << ") " 
          << ", enter letter (a - z): ";
 
-    while(!(cin >> x >> y >> letter) || x < 0 || y < 0 || x >= max_r || y >= max_c 
-          || !isalpha(static_cast<unsigned char>(letter))) {
+    while(!(cin >> x >> y >> letter) || x < 0 || y < 0 || x >= max_r || y >= max_c || !isalpha(static_cast<unsigned char>(letter))) {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "Invalid input. Please enter valid x and y: ";
     }
 
-    letter = toupper(static_cast<unsigned char>(letter));
+    letter = static_cast<char>(toupper(static_cast<unsigned char>(letter)));
     return bgf::Move<char>(x, y, letter);
 }
